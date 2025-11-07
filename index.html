@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adrian Charania Mock Draft — 2026 (Mock Draft 1.0)</title>
+    <style>
+        /* CSS Variables for Light/Dark Mode */
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8f9fa;
+            --text-primary: #1a1a1a;
+            --text-secondary: #6c757d;
+            --card-bg: #ffffff;
+            --card-shadow: rgba(0, 0, 0, 0.1);
+            --card-shadow-hover: rgba(0, 0, 0, 0.15);
+            --border-color: #e9ecef;
+            --badge-bg: #007bff;
+            --badge-text: #ffffff;
+            --pill-bg: #e7f3ff;
+            --pill-text: #0056b3;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #121212;
+            --bg-secondary: #1e1e1e;
+            --text-primary: #e0e0e0;
+            --text-secondary: #a0a0a0;
+            --card-bg: #1e1e1e;
+            --card-shadow: rgba(0, 0, 0, 0.3);
+            --card-shadow-hover: rgba(0, 0, 0, 0.4);
+            --border-color: #333333;
+            --badge-bg: #0d6efd;
+            --badge-text: #ffffff;
+            --pill-bg: #1a3a5c;
+            --pill-text: #6bb6ff;
+        }
+
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.5;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Sticky Header */
+        .header {
+            position: sticky;
+            top: 0;
+            background-color: var(--bg-primary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.5rem 1rem;
+            z-index: 100;
+            box-shadow: 0 2px 4px var(--card-shadow);
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .header-content {
+            max-width: 720px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .header-text {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .header h1 {
+            font-size: clamp(1.25rem, 4vw, 1.75rem);
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+            line-height: 1.25;
+        }
+
+        .header .subtitle {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-family: inherit;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .theme-toggle:hover {
+            background-color: var(--bg-secondary);
+            transform: translateY(-1px);
+        }
+
+        .theme-toggle:active {
+            transform: translateY(0);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        /* Player Card */
+        .player-card {
+            background-color: var(--card-bg);
+            border-radius: 0.75rem;
+            box-shadow: 0 2px 8px var(--card-shadow);
+            margin-bottom: 2rem;
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .player-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 16px var(--card-shadow-hover);
+        }
+
+        .player-card:focus-within {
+            outline: 2px solid var(--badge-bg);
+            outline-offset: 2px;
+        }
+
+        /* Image Container with Badge */
+        .image-container {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%; /* 16:9 Aspect Ratio */
+            background-color: var(--bg-secondary);
+            overflow: hidden;
+        }
+
+        .image-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* Player Image - Replace .image-placeholder div with <img> tag */
+        .image-container img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        /* Adjust image positioning for picks 2 and 3 to show more of the top */
+        .player-card:nth-child(2) .image-container img,
+        .player-card:nth-child(3) .image-container img {
+            object-position: center top;
+        }
+
+        /* Pick Badge */
+        .pick-badge {
+            position: absolute;
+            top: 0.75rem;
+            left: 0.75rem;
+            background-color: var(--badge-bg);
+            color: var(--badge-text);
+            padding: 0.5rem 0.75rem;
+            border-radius: 0.5rem;
+            font-weight: 700;
+            font-size: 1rem;
+            z-index: 10;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Card Content */
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .player-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            line-height: 1.25;
+        }
+
+        .player-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        /* Position Pill */
+        .position-pill {
+            display: inline-block;
+            background-color: var(--pill-bg);
+            color: var(--pill-text);
+            padding: 0.375rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            line-height: 1;
+        }
+
+        /* Team Label */
+        .team-label {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 480px) {
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .theme-toggle {
+                align-self: flex-end;
+            }
+
+            .card-content {
+                padding: 1.25rem;
+            }
+
+            .player-name {
+                font-size: 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sticky Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-text">
+                <h1>Adrian Charania Mock Draft — 2026 (Mock Draft 1.0)</h1>
+                <p class="subtitle">First Round — 12 Picks</p>
+            </div>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+                <span id="themeText">Dark Mode</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Player Card 1 -->
+        <article class="player-card">
+            <div class="image-container">
+            <img src="img/jeremiyah-love.jpg" alt="Jeremiyah Love">                <div class="pick-badge">#1</div>
+            </div>
+            <div class="card-content">
+                <h2 class="player-name">Jeremiyah Love</h2>
+                <div class="player-meta">
+                    <span class="position-pill">RB</span>
+                    <span class="team-label">Expiring Goods</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- Player Card 2 -->
+        <article class="player-card">
+            <div class="image-container">
+                <img src="img/jordan-tyson.jpg" alt="Jordan Tyson">
+                <div class="pick-badge">#2</div>
+            </div>
+            <div class="card-content">
+                <h2 class="player-name">Jordan Tyson</h2>
+                <div class="player-meta">
+                    <span class="position-pill">WR</span>
+                    <span class="team-label">Cock Bowers</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- Player Card 3 -->
+        <article class="player-card">
+            <div class="image-container">
+                <img src="img/carnell-tate.jpg" alt="Carnell Tate">
+                <div class="pick-badge">#3</div>
+            </div>
+            <div class="card-content">
+                <h2 class="player-name">Carnell Tate</h2>
+                <div class="player-meta">
+                    <span class="position-pill">WR</span>
+                    <span class="team-label">DOOS BOYS</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- Player Card 4 -->
+        <article class="player-card">
+            <div class="image-container">
+                <img src="img/makai-lemon.jpg" alt="Makai Lemon">
+                <div class="pick-badge">#4</div>
+            </div>
+            <div class="card-content">
+                <h2 class="player-name">Makai Lemon</h2>
+                <div class="player-meta">
+                    <span class="position-pill">WR</span>
+                    <span class="team-label">Expiring Goods</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- Player Card 5 -->
+        <article class="player-card">
+            <div class="image-container">
+                <img src="img/fernando-mendoza.jpg" alt="Fernando Mendoza"> 
+                <div class="pick-badge">#5</div>
+            </div>
+            <div class="card-content">
+                <h2 class="player-name">Fernando Mendoza</h2>
+                <div class="player-meta">
+                    <span class="position-pill">QB</span>
+                    <span class="team-label">Lil Peanuts Padres</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- Player Card 6 -->
+        <article class="player-card">
+            <div class="image-container">
+                <img src="img/jonah-coleman.jpg" alt="Jonah Coleman">
+                <div class="pick-badge">#6</div>
+            </div>
+            <div class="card-content">
+                <h2 class="player-name">Jonah Coleman</h2>
+                <div class="player-meta">
+                    <span class="position-pill">RB</span>
+                    <span class="team-label">Highland Hawgs</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- Player Card 7 -->
+        <article class="player-card">
+            <div class="image-container">
+                <img src="img/denzel-boston.jpg" alt="Denzel Boston">
+                <div class="pick-badge">#7</div>
+            </div>
+            <div class="card-content">
+                <h2 class="player-name">Denzel Boston</h2>
+                <div class="player-meta">
+                    <span class="position-pill">WR</span>
+                    <span class="team-label">DOOS BOYS</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- Player Card 8 -->
+        <article class="player-card">
+            <div class="image-container">
+                <img src="img/chris-bell.jpg" alt="Chris Bell">
+                <div class="pick-badge">#8</div>
+            </div>
+            <div class="card-content">
+                <h2 class="player-name">Chris Bell</h2>
+                <div class="player-meta">
+                    <span class="position-pill">WR</span>
+                    <span class="team-label">Winston's Warriors</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- Player Card 9 -->
+        <article class="player-card">
+            <div class="image-container">
+                <img src="img/ty-simpson.jpg" alt="Ty Simpson">
+                <div class="pick-badge">#9</div>
+            </div>
+            <div class="card-content">
+                <h2 class="player-name">Ty Simpson</h2>
+                <div class="player-meta">
+                    <span class="position-pill">QB</span>
+                    <span class="team-label">THE DUKES'</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- Player Card 10 -->
+        <article class="player-card">
+            <div class="image-container">
+                <img src="img/kenyon-sadiq.jpg" alt="Kenyon Sqdiq">
+                <div class="pick-badge">#10</div>
+            </div>
+            <div class="card-content">
+                <h2 class="player-name">Kenyon Sadiq</h2>
+                <div class="player-meta">
+                    <span class="position-pill">TE</span>
+                    <span class="team-label">THE DUKES'</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- Player Card 11 -->
+        <article class="player-card">
+            <div class="image-container">
+                <img src="img/justice-haynes.jpg" alt="Justice Haynes">
+                <div class="pick-badge">#11</div>
+            </div>
+            <div class="card-content">
+                <h2 class="player-name">Justice Haynes</h2>
+                <div class="player-meta">
+                    <span class="position-pill">RB</span>
+                    <span class="team-label">Kilpatty Vegas</span>
+                </div>
+            </div>
+        </article>
+
+        <!-- Player Card 12 -->
+        <article class="player-card">
+            <div class="image-container">
+                <img src="img/dante-moore.jpg" alt="Dante Moore">
+                <div class="pick-badge">#12</div>
+            </div>
+            <div class="card-content">
+                <h2 class="player-name">Dante Moore</h2>
+                <div class="player-meta">
+                    <span class="position-pill">QB</span>
+                    <span class="team-label">Cock Bowers</span>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <!-- Minimal JavaScript for Theme Toggle -->
+    <script>
+        // Theme Toggle Functionality
+        (function() {
+            // Get theme toggle button and text element
+            const themeToggle = document.getElementById('themeToggle');
+            const themeText = document.getElementById('themeText');
+            const html = document.documentElement;
+
+            // Check for saved theme preference or default to light mode
+            const currentTheme = localStorage.getItem('theme') || 'light';
+            html.setAttribute('data-theme', currentTheme);
+            updateThemeText(currentTheme);
+
+            // Toggle theme on button click
+            themeToggle.addEventListener('click', function() {
+                const currentTheme = html.getAttribute('data-theme');
+                const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                
+                html.setAttribute('data-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                updateThemeText(newTheme);
+            });
+
+            // Update button text based on current theme
+            function updateThemeText(theme) {
+                themeText.textContent = theme === 'dark' ? 'Light Mode' : 'Dark Mode';
+            }
+        })();
+    </script>
+</body>
+</html>
